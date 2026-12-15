@@ -1,10 +1,14 @@
-// One Line: The Funniest Reason You Are Running Late Today.
-// Writes the one-line late excuse to /output/entry.txt and prints it.
+// One line, no setup: the excuse has to land on first read, so the
+// program writes exactly that line and nothing else.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
+// The turn is the toll: the goose is not an obstacle, it is running a
+// checkpoint, and losing the staring contest is what cost the minutes.
 const excuse =
-  "Sorry I'm late — a goose held my driveway hostage, took half my sandwich as ransom, and still honked like I owed it change.";
+  "Sorry I'm late — a goose blocked my driveway, won our staring contest, and charged me ten minutes as a toll.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", excuse, "utf8");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), excuse + "\n", "utf8");
 console.log(excuse);
